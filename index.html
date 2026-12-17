@@ -1,0 +1,291 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- адаптивность, чтоб ширина экрана была равна ширене телефона, 1:1-->
+
+  <title>The Way We See — выставка современной фотографии</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Подключение сss -->
+</head>
+
+<body>
+
+  <!-- логотип, svg -->
+  <svg width="0" height="0" style="display:none" aria-hidden="true" focusable="false">
+    <symbol id="logo-mark" viewBox="0 0 24 24" preserveAspectRatio="none">
+      <rect x="1" y="1" width="22" height="22" rx="0" fill="none" stroke="currentColor" stroke-width="2"/>
+      <rect x="8" y="8" width="8" height="8" fill="currentColor"/>
+    </symbol>
+  </svg>
+
+  <!-- шапка -->
+  <header class="header">
+
+    <div class="container header__inner">
+      <!-- ограничевает ширину контента и центрирует его, хедер линер выстраивает все в линию -->
+
+      <a class="logo" href="#top">
+        <svg class="logo__mark" width="34" height="32"><use href="#logo-mark"/></svg>
+        <!-- вставляется лого и задаются размеры -->
+        <span class="logo__text">THE WAY<br>WE SEE</span>
+      </a>
+
+      <nav class="nav">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="about.html">О выставке</a></li>
+          <li><a class="nav__link" href="#photos">Фотографии</a></li>
+          <li><a class="nav__link" href="#program">Программа</a></li>
+          <li><a class="nav__link" href="#visit">Посещение</a></li>
+        </ul>
+      </nav>
+
+      <a class="btn btn--dark btn--sm" href="tickets.html">Купить билет</a>
+      <!-- бтн базовые стили (форма, шрифт, отступы) бтн-дарк (черный фон, белый текст) бтн-см маленький размер (высота 41) -->
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- херо -->
+    <section class="container" id="hero">
+
+      <div class="hero">
+
+        <div class="hero__card">
+          <!-- стеклянная плашка -->
+          
+          <h1 class="hero__title">
+            <!-- заголовок --> 
+            <span class="hero__word">THE</span>
+            <span class="hero__word">WAY</span>
+            <span class="hero__word">WE</span>
+            <span class="hero__word">SEE</span>
+            <!-- каждое слово отдельно -->
+          </h1>
+          
+          <p class="hero__subtitle">Почему мы видим красоту по-разному?</p>
+        </div>
+
+        <div class="hero__actions">
+          <!-- блок с кнопками --> 
+          <a class="btn btn--glass" href="#program">Программа</a>
+          <!-- кнопка верхняя -->
+          <a class="btn btn--dark-glass" href="about.html">О выставке</a>
+          <!-- кнопка нижняя -->
+        </div>
+      </div>
+    </section>
+
+    <!-- блок с направлениями фотографий -->
+    <section class="container">
+      
+      <ul class="directions">
+        <!-- список 5 колонок -->
+        
+        <li class="directions__item directions__item--proportions">
+          <!-- Первый класс стили для всех колонок (размер, рамки, анимация)
+               Второй класс картинку для этой колонки. -->
+          
+          <a class="directions__link" href="#photos">Пропорции</a>
+        </li>
+        
+        <li class="directions__item directions__item--form">
+          <a class="directions__link" href="#photos">Форма</a>
+        </li>
+        
+        <li class="directions__item directions__item--texture">
+          <a class="directions__link" href="#photos">Текстура</a>
+        </li>
+        
+        <li class="directions__item directions__item--light">
+          <!-- 4 колонка с уникальным стилем, там есть зоголовок и кнопка -->
+          
+          <div class="directions__intro">
+            <h2 class="directions__title" id="directions-title">Направления<br>фотографий</h2>
+            <!-- бр принудительный перенос строки, чтоб заголовок занимал 2 строки строго -->
+            
+            <a class="tag" href="#photos">К фотографиям</a>
+            <!-- .тэг плашка к фотографиям -->
+          </div>
+          
+          <a class="directions__link" href="#photos">Свет</a>
+        </li>
+        
+        <li class="directions__item directions__item--imperfection">
+          <a class="directions__link" href="#photos">Несовершенство</a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- блок избранный фотографии -->
+    <section class="container featured" id="photos">
+      
+      <h2 class="featured__title" id="featured-title">ИЗБРАННЫЕ ФОТОГРАФИИ</h2>
+      
+      <ul class="gallery">
+        <li class="gallery__item">
+          <figure class="photo">
+            
+            <img class="photo__img" src="images/photo-1.jpg">
+            <!-- src — путь к картинке. -->
+            
+            <figcaption class="photo__caption">
+              <!-- подпись к картинке -->
+              
+              <span class="photo__title">Нарушение симметрии</span>
+              <span class="photo__category">Пропорции</span>
+              <span class="photo__author">Семен Шпагонов</span>
+            </figcaption>
+          </figure>
+        </li>
+        
+        <li class="gallery__item">
+          <figure class="photo">
+            <img class="photo__img" src="images/photo-2.jpg">
+            <figcaption class="photo__caption">
+              <span class="photo__title">Воронка</span>
+              <span class="photo__category">Форма</span>
+              <span class="photo__author">Алексей Иванов</span>
+            </figcaption>
+          </figure>
+        </li>
+        
+        <li class="gallery__item">
+          <figure class="photo">
+            <img class="photo__img" src="images/photo-3.jpg">
+            <figcaption class="photo__caption">
+              <span class="photo__title">Почти&nbsp; симметрия</span>
+              
+              <span class="photo__category">Пропорции</span>
+              <span class="photo__author">Мария Светлая</span>
+            </figcaption>
+          </figure>
+        </li>
+      </ul>
+    </section>
+
+    <!-- плашка с программой -->
+    <section class="program" id="program">
+      <div class="program__card" id="visit">
+        <!-- якорь для пункта меню посещение -->
+        
+        <h2 class="program__title" id="program-title">Программа</h2>
+
+        <div class="program__body">
+          <!-- блок делится на 2 колонки -->
+          
+          <div class="program__events">
+            <!-- левая колонка -->
+            
+            <ul class="events">
+              <li class="event">
+                <p class="event__date"><span class="event__day">12</span><span class="event__month">окт</span></p>
+                <!-- дата разбита на 2 строки -->
+                
+                <div class="event__info">
+                  <p class="event__type">Лекция</p>
+                  <p class="event__name">Как мы воспринимаем красоту?</p>
+                </div>
+                
+                <time class="event__time" datetime="18:00">18:00</time>
+                <!-- тег для времени -->
+              </li>
+              
+              <li class="event">
+                <p class="event__date"><span class="event__day">15</span><span class="event__month">окт</span></p>
+                <div class="event__info">
+                  <p class="event__type">Экскурсия</p>
+                  <p class="event__name">Экскурсия по экспозиции</p>
+                </div>
+                <time class="event__time" datetime="16:00">16:00</time>
+              </li>
+              
+              <li class="event">
+                <p class="event__date"><span class="event__day">20</span><span class="event__month">окт</span></p>
+                <div class="event__info">
+                  <p class="event__type">Art talk</p>
+                  <p class="event__name">Разговор об эстетике</p>
+                </div>
+                <time class="event__time" datetime="19:00">19:00</time>
+              </li>
+            </ul>
+            
+            <a class="btn btn--outline" href="#program">Вся программа</a>
+            <!-- кнопка -->
+          </div>
+
+          <div class="program__info">
+            <!-- правая колонка -->
+            
+            <div class="info">
+              <h3 class="info__label">Адрес</h3>
+              <address class="info__text">Ул. Арт-пространство, 12,<br>Санкт-Петербург, Россия</address>
+              <!-- тег для контактныйх данных -->
+            </div>
+            
+            <div class="info">
+              <h3 class="info__label">Время работы</h3>
+              <p class="info__text">Пн-Вс<br>10:00-22:00</p>
+            </div>
+            
+            <a class="btn btn--light" href="tickets.html">Купить билет</a>
+            <!-- кнопка 2 -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- футер -->
+  <footer class="footer">
+    
+    <div class="container footer__inner">
+      
+      <div class="footer__col footer__col--brand">
+        <!-- первая колонка -->
+        
+        <a class="logo logo--light" href="#top">
+          <!-- лого светлое -->
+          
+          <svg class="logo__mark" width="34" height="32"><use href="#logo-mark"/></svg>
+          <span class="logo__text">THE WAY<br>WE SEE</span>
+        </a>
+        
+        <p class="footer__text">Выставка современной фотографии о том, как мы видим красоту.<br>10 октября — 29 ноября 2026</p>
+      </div>
+
+      <div class="footer__col footer__col--contacts">
+        <!-- вторая колонка -->
+        
+        <h2 class="footer__heading">Контакты</h2>
+        <address class="footer__text">
+          <a class="footer__link" href="tel:+79001234567">+7 (900) 123-45-67</a><br>
+          <!-- открывается набор номера -->
+          
+          <a class="footer__link" href="mailto:TheWayWeSee@gmail.com">TheWayWeSee@gmail.com</a><br>
+          
+          Ул. Арт-пространство, 12,<br>Санкт-Петербург
+        </address>
+      </div>
+
+      <div class="footer__col footer__col--social">
+        <!-- третья колонка -->
+        
+        <h2 class="footer__heading">Социальные сети</h2>
+        <ul class="social">
+          <li><a class="social__link" href="#">TG</a></li>
+          <li><a class="social__link" href="#">VK</a></li>
+          <li><a class="social__link" href="#">IG</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

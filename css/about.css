@@ -1,0 +1,413 @@
+/* хиро */
+.about-hero {
+  padding-top: 1px;
+  padding-bottom: 36px;
+}
+
+.about-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 212fr) minmax(0, 405fr) minmax(0, 743fr); /*минимальная ширина 0, 1 колонка 212, 2 колонка 405, 3 колонка 743 */
+  align-items: start; /* выравнивание по началу ячейки */
+}
+
+.about-hero__photo {
+  width: 100%;
+  height: auto;
+  object-fit: cover; /* размещение изображения внутри контейнера */
+  background: #ddd;
+}
+
+.about-hero__photo--small {
+  grid-column: 1; /* положение элемента по колонкам сетки */
+  grid-row: 1; /* расположение элемента по строкам */
+  aspect-ratio: 212 / 301; /* соотношение ширины и высоты */
+}
+
+.about-hero__photo--main {
+  grid-column: 3; /* положение в третьей колонке */
+  grid-row: 1;
+  aspect-ratio: 743 / 601;
+  mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 100%); 
+}
+
+/* Стеклянная плашка */
+.about-hero__badge {
+  grid-column: 3; /* третья колонка */
+  grid-row: 1; /* строка */
+  justify-self: start; /* выравнивание по горизонтали */
+  margin: 32px 0 0 16px;
+  width: 107px;
+  height: 66px;
+  padding: 13px 14px;
+  border-radius: 22px;
+  background: rgba(217, 217, 217, 0.2);
+  backdrop-filter: blur(10px);
+  font: 500 16px/20px var(--f);
+  color: #f5f5f5;
+}
+
+/* Заголовок */
+.about-hero__title {
+  position: relative; /* относительное позиционирование элемента */
+  z-index: 1; /* порядок элемента */
+  grid-column: 1 / -1; /* занимает все 3 колонки */
+  grid-row: 2;
+  margin-top: -0.66em;
+  padding-left: 7.87%;
+  text-align: center; /* выравнивание по горизонтали */
+  font: 700 clamp(48px, 8.54vw, 164px)/0.915 var(--f);
+  text-transform: uppercase; /* заглавные буквы */
+  color: #333;
+  overflow-wrap: anywhere; /* перенос текста при сужении экрана */
+}
+
+/* Подзаголовок */
+.about-hero__subtitle {
+  grid-column: 1 / -1; /* растягивает на всю ширину текста */
+  grid-row: 3;
+  padding-left: clamp(0px, calc(100% - 748px), 612px);
+  font: 700 24px/45px var(--f);
+  text-transform: uppercase;
+  color: #333;
+}
+
+.about-rule {
+  margin: 0;
+  border: 0;
+  border-top: 1px solid #333;
+}
+
+/* вступление */
+
+.about-intro {
+  display: grid;
+  justify-items: center; /* выравнивание по горизонтали по центру */
+  padding-top: 40px;
+}
+
+.btn--ghost {
+  width: min(100%, 422px);
+  height: 50px;
+  border-color: #333;
+  color: #333;
+}
+
+.btn--ghost:hover {
+  background: #333;
+  color: #fff;
+}
+
+.idea {
+  display: grid;
+  grid-template-columns: minmax(0, 477px); /* мин и макс ширина колонки */
+  justify-self: start; /* выравнивание по горизонтали */
+  row-gap: 8px;
+  margin: 42px 0 0 clamp(0px, calc(100% - 785px), 575px);
+}
+
+.idea__title {
+  font: 500 20px/45px var(--f);
+  text-transform: uppercase;
+  color: #000;
+}
+
+.idea__text {
+  font: 500 20px/23px var(--f);
+  color: #1f1f1f;
+}
+
+/* блок с 5 фотками */
+
+.aspects {
+  padding-top: 96px;
+}
+
+/* заголовок слева, фильтр справа, под заголовком плитки или карточка */
+.aspects__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  column-gap: 24px;
+  align-items: start;
+}
+
+.aspects__title {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+  font: 500 24px/45px var(--f);
+  text-transform: uppercase;
+}
+
+.aspects__filter {
+  grid-column: 2;
+  grid-row: 1 / span 2; /* фильтр стоит справа на уровне заголовка и контента */
+  justify-self: end;
+  width: min(100%, 220px);
+  display: grid;
+  row-gap: 12px;
+}
+
+.aspects__content {
+  grid-column: 1;
+  grid-row: 2;
+  min-width: 0;
+}
+
+.aspects__label {
+  font: 500 24px/45px var(--f);
+  text-transform: uppercase;
+}
+
+/* кнопка-«пилюля» выбора направления */
+.aspects__dropdown { position: relative; }
+
+.aspects__select {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 50px;
+  padding: 0 24px 0 28px;
+  border: 0;
+  border-radius: 36px;
+  background: #111;
+  color: #fff;
+  font: 500 20px/1 var(--f);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.aspects__select:hover { background: #3d3d3d; }
+.aspects__chevron { flex: 0 0 18px; transition: transform 0.2s; }
+.aspects__dropdown.is-open .aspects__chevron { transform: rotate(180deg); } /* стрелка вверх у открытого списка */
+
+/* стеклянный список направлений */
+.aspects__list {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 10;
+  width: 100%;
+  padding: 12px 16px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.6), rgba(217, 217, 217, 0.5));
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+}
+
+.aspects__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid #666;
+  background: none;
+  color: #555;
+  font: 500 18px/36px var(--f);
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.aspects__option:hover,
+.aspects__option[aria-checked="true"] { color: #000; }
+
+/* кружок справа, у выбранного заполнен */
+.aspects__radio {
+  position: relative;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid #333;
+  border-radius: 50%;
+}
+
+.aspects__option[aria-checked="true"] .aspects__radio::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: #111;
+}
+
+/* карточка выбранного направления */
+.aspect-card {
+  display: grid;
+  grid-template-columns: 175px minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: start;
+  max-width: 940px;
+  margin-top: 24px;
+  padding-bottom: 30px;
+  background: #fff;
+  animation: aspect-in 0.35s var(--ease);
+}
+
+.aspect-card__img {
+  width: 175px;
+  max-width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: #ddd;
+}
+
+.aspect-card__body { align-self: center; max-width: 735px; }
+
+.aspect-card__title {
+  font: 500 20px/45px var(--f);
+  text-transform: uppercase;
+}
+
+.aspect-card__text {
+  font: 500 20px/23px var(--f);
+  color: #1f1f1f;
+}
+
+@keyframes aspect-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aspect-card { animation: none; }
+}
+
+/* на узком экране: заголовок, фильтр, затем контент */
+@media (max-width: 760px) {
+  .aspects__layout { grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
+  .aspects__filter { grid-column: 1; grid-row: 2; justify-self: start; }
+  .aspects__content { grid-row: 3; }
+  .aspect-card { grid-template-columns: minmax(0, 1fr); row-gap: 12px; }
+}
+
+[hidden] { display: none !important; }
+
+/* Сетка пяти направлений */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 190px));
+  justify-content: start; 
+  gap: 24px 0;
+  margin-top: 24px;
+}
+
+.tile {
+  display: block; /* блочный тип расположения */
+}
+
+.tile__img {
+  width: 175px;
+  max-width: 100%;
+  aspect-ratio: 1;/* соотношение сторон изображения 1:1*/
+  object-fit: cover; /* изображение полностью занимает область без искажений и пропорций */
+  background: #ddd;
+}
+
+.tile__name {
+  display: block;
+  font: 500 20px/45px var(--f);
+  text-transform: uppercase;
+  white-space: nowrap; /* запрещает перенос текста на другую строку */
+}
+
+.tile:hover .tile__name {
+  text-decoration: underline;
+}
+
+/* избранные фотографии */
+
+.showcase {
+  padding-top: 96px;
+  padding-bottom: 40px;
+}
+
+.showcase__title {
+  font: 500 24px/45px var(--f);
+  text-transform: uppercase;
+}
+
+/* главная сетка: на 1360 px три колонки, на средней ширине две, на узкой одна */
+.showcase__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); 
+  gap: 48px 24px;
+  align-items: start; /* выравнивает содержимое по левому краю */
+  margin-top: 24px;
+}
+
+.shot { margin: 0; min-width: 0; }
+.shot__img { display: block; width: 100%; height: auto; object-fit: cover; background: #ddd; }
+
+/* левая группа занимает две колонк, внутри 34 колонки для «ступеней» */
+.group--left {
+  grid-column: auto / span 2; /*автоматическое опредение начала элемента, должен занимать 2 колонки */
+  display: grid; 
+  grid-template-columns: repeat(34, minmax(0, 1fr)); /*создает 34 одинаковые колонки */
+}
+.shot--1 { display: contents; }
+.shot--1 .shot__img     { grid-column: 1 / 18; grid-row: 1; aspect-ratio: 439 / 395; } /* находится между 1 и 18 линиями, первая строка, соотношение ширины и высоты*/
+.shot--1 .shot__caption { grid-column: 1 / 13; grid-row: 2; align-self: start; } /* выравнивает подпись по левому краю ячейки */
+.shot--4 { grid-column: 14 / 22; grid-row: 2; margin-top: 40px; padding-right: 12px; }
+.shot--5 { grid-column: 22 / 30; grid-row: 2; margin-top: 40px; }
+.shot--4 .shot__img { aspect-ratio: 29 / 40; } /* соотношение сторон 29 на 40 */
+.shot--5 .shot__img { aspect-ratio: 59 / 52; }
+
+/* Правая группа две колонки у правого края */
+.group--right {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 54px 21px;
+  align-items: start;
+  width: 100%;
+  max-width: 440px;
+  justify-self: end; /* прижимает к правому краю */
+}
+.shot--6 { grid-column: 2; } /* Размещает шестую фотографию во второй колонке внутренней сетки правой группы */
+.shot--2 .shot__img { aspect-ratio: 29 / 40; }
+.shot--3 .shot__img { aspect-ratio: 59 / 52; }
+.shot--6 .shot__img { aspect-ratio: 59 / 52; }
+
+/* Фотографии и подписи */
+.shot__caption {
+  overflow-wrap: anywhere; /*разрешает перенос в любом месте */
+  display: grid;
+  margin-top: 18px;
+  font: 500 20px/24px var(--f);
+  color: #777;
+}
+
+.shot__title {
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.shot__category {
+  text-transform: uppercase;
+}
+
+/* футер */
+
+.footer--grid {
+  padding-block: 70px 66px;
+  /* футер выглядит как на главной */
+}
+
+.footer--grid .footer__inner {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 40px 24px;
+  align-items: start; /* автоматически подбирает кол-во колонок, мин и макс ширина */
+}
+
+.footer--grid .footer__col {
+  min-width: 0;
+}
+
+.footer--grid .footer__col--social {
+  justify-self: end; /* выравнивает по правому краю ячейки */
+}
